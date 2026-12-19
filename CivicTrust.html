@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CivicTrust</title>
+<meta name="claude:search" content="CivicTrust is an offline-first civic app for SDG 16. People read plain-language legal guidance in English, Hindi or Tamil, inspect a geo-tagged ledger of public projects against spending, and save evidence offline to report anonymously. Similar to a citizen-reporting or public works tracker app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#f2f5f3;--card:#fff;--ink:#17231f;--mute:#566660;--line:#cfd9d4;--pine:#0f4a42;--onpine:#fff;--amber:#b87400;--amberbg:#fdf0d4;--red:#b3261e;--redbg:#fbe4e2;--ok:#1d6b3a;--okbg:#e0f2e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101816;--card:#18231f;--ink:#e8f0ec;--mute:#9fb2aa;--line:#2c3d37;--pine:#6fcfbf;--onpine:#08201b;--amber:#f0b445;--amberbg:#3a2d0e;--red:#ff9c94;--redbg:#3d1b18;--ok:#7fd69a;--okbg:#17321f}}
+:root[data-theme="dark"]{--bg:#101816;--card:#18231f;--ink:#e8f0ec;--mute:#9fb2aa;--line:#2c3d37;--pine:#6fcfbf;--onpine:#08201b;--amber:#f0b445;--amberbg:#3a2d0e;--red:#ff9c94;--redbg:#3d1b18;--ok:#7fd69a;--okbg:#17321f}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,"Noto Sans Tamil","Noto Sans Devanagari",sans-serif;padding-bottom:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pine);z-index:10}
+header{background:var(--pine);color:var(--onpine);padding:14px 18px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+header h1{margin:0;font-size:22px;letter-spacing:.2px}
+header p{margin:2px 0 0;font-size:14px;opacity:.9}
+#net{margin:8px 0 0;font-size:14px;font-weight:700;display:inline-block;padding:2px 10px;border-radius:99px;background:var(--okbg);color:var(--ok)}
+#net.off{background:var(--amberbg);color:var(--amber)}
+main{max-width:720px;margin:0 auto;padding:16px 16px 24px}
+h2{font-size:21px;margin:4px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.seg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit}
+.seg button,.btn{border:1.5px solid var(--pine);background:transparent;color:var(--pine);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed="true"],.btn.pri{background:var(--pine);color:var(--onpine)}
+.btn.sm{min-height:38px;padding:5px 12px;font-size:15px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input[type=search],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+label.chk input{width:22px;height:22px;margin-top:2px}
+details.topic{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 10px}
+details.topic>summary{padding:14px 16px;font-weight:700;cursor:pointer;min-height:48px}
+details.topic .in{padding:0 16px 14px}
+ol{padding-left:22px;margin:8px 0}li{margin:5px 0}
+.orig{margin-top:10px;font-size:15px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:3px 0 8px}
+.bar i{display:block;height:100%}
+.paid i{background:var(--amber)}.done i{background:var(--ok)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.flag{background:var(--redbg);color:var(--red);padding:6px 10px;border-radius:8px;font-weight:700;margin:8px 0;font-size:15px}
+.ms{list-style:none;padding:0;margin:8px 0}
+.ms li{display:flex;gap:8px;font-size:15px}
+.ms .d{color:var(--ok)}.ms .p{color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--amberbg);color:var(--amber)}
+.tag.ok{background:var(--okbg);color:var(--ok)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav a{flex:1;text-align:center;padding:12px 4px;min-height:56px;text-decoration:none;color:var(--mute);font-weight:700;font-size:15px}
+nav a[aria-current="page"]{color:var(--pine);box-shadow:inset 0 3px 0 var(--pine)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:12;display:none}
+img.th{width:64px;height:64px;object-fit:cover;border-radius:6px;float:right;margin-left:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>CivicTrust</h1>
+  <p>Know your rights. Follow public money. Report safely.</p>
+  <span id="net" role="status"></span>
+</header>
+<main id="app"></main>
+<nav aria-label="Sections">
+  <a href="#rights" data-v="rights">Rights</a>
+  <a href="#projects" data-v="projects">Projects</a>
+  <a href="#report" data-v="report">Report</a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ---------- tiny storage layer (works even if storage is blocked) ---------- */
+const mem = {};
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return k in mem ? mem[k] : d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ mem[k] = v; } }
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const inr = n => '₹' + (n/100000).toFixed(1) + ' lakh';
+
+/* ---------- content: legal guidance (translations are drafts: have a legal partner verify) ---------- */
+const LANGS = {en:'English', hi:'हिन्दी', ta:'தமிழ்'};
+const VOICE = {en:'en-IN', hi:'hi-IN', ta:'ta-IN'};
+const LAW = [
+ {id:'wages', title:{en:'Unpaid wages', hi:'बकाया मजदूरी', ta:'நிலுவை ஊதியம்'},
+  sum:{en:'An employer must pay the wages you agreed on, on time. Having no written contract does not cancel your right.',
+       hi:'नियोक्ता को तय मजदूरी समय पर देनी होती है। लिखित अनुबंध न होने से आपका अधिकार खत्म नहीं होता।',
+       ta:'ஒப்புக்கொண்ட ஊதியத்தை முதலாளி சரியான நேரத்தில் வழங்க வேண்டும். எழுத்துப்பூர்வ ஒப்பந்தம் இல்லாவிட்டாலும் உங்கள் உரிமை நீங்காது.'},
+  steps:{en:['Write down the days you worked, the amount due and who hired you.','Keep messages, payment screenshots and photos of the work site.','Ask for payment in writing. If that fails, go to the local labour office or free legal aid (NALSA helpline 15100).'],
+         hi:['काम के दिन, बकाया रकम और काम देने वाले का नाम लिख लें।','संदेश, भुगतान के स्क्रीनशॉट और काम की जगह की फोटो सुरक्षित रखें।','पहले लिखित में भुगतान माँगें। न मिले तो स्थानीय श्रम कार्यालय या निःशुल्क कानूनी सहायता (NALSA हेल्पलाइन 15100) से संपर्क करें।'],
+         ta:['வேலை செய்த நாட்கள், நிலுவைத் தொகை, வேலை கொடுத்தவர் பெயரை எழுதி வைக்கவும்.','செய்திகள், பணம் செலுத்திய ஸ்கிரீன்ஷாட்கள், வேலை இடத்தின் புகைப்படங்களைப் பாதுகாக்கவும்.','முதலில் எழுத்தில் கேளுங்கள். பலனில்லையெனில் உள்ளூர் தொழிலாளர் அலுவலகம் அல்லது இலவச சட்ட உதவியை (NALSA 15100) அணுகவும்.']}},
+ {id:'deposit', title:{en:'Landlord keeping your deposit', hi:'मकान मालिक डिपॉज़िट रोक रहा है', ta:'வீட்டு உரிமையாளர் முன்பணத்தை நிறுத்துகிறார்'},
+  sum:{en:'A landlord cannot keep your deposit without a reason. Deductions should cover unpaid rent or damage beyond normal wear.',
+       hi:'मकान मालिक बिना कारण आपकी सिक्योरिटी डिपॉज़िट नहीं रोक सकता। कटौती बकाया किराए या सामान्य घिसाव से अधिक नुकसान के लिए ही होनी चाहिए।',
+       ta:'காரணமின்றி வீட்டு உரிமையாளர் முன்பணத்தை நிறுத்தி வைக்க முடியாது. நிலுவை வாடகை அல்லது சாதாரண தேய்மானத்துக்கு மேலான சேதத்துக்கு மட்டுமே பிடித்தம் செய்யலாம்.'},
+  steps:{en:['Take dated photos of the home when you move out.','Ask for the deposit and a list of deductions in writing.','If refused, send a written notice, then approach the rent authority or a civil court.'],
+         hi:['घर छोड़ते समय तारीख वाली फोटो लें।','डिपॉज़िट और कटौती की सूची लिखित में माँगें।','मना करने पर लिखित नोटिस भेजें, फिर किराया प्राधिकरण या दीवानी अदालत जाएँ।'],
+         ta:['வீட்டை காலி செய்யும்போது தேதியுடன் புகைப்படங்கள் எடுக்கவும்.','முன்பணத்தையும் பிடித்தங்களின் பட்டியலையும் எழுத்தில் கேளுங்கள்.','மறுத்தால் எழுத்துப்பூர்வ அறிவிப்பு அனுப்பி, வாடகை ஆணையம் அல்லது உரிமையியல் நீதிமன்றத்தை அணுகவும்.']}},
+ {id:'gig', title:{en:'Gig work: blocked account or pay cut', hi:'गिग वर्क: खाता बंद या पैसे कटे', ta:'கிக் வேலை: கணக்கு முடக்கம் அல்லது தொகை பிடித்தம்'},
+  sum:{en:'Platforms must keep the promises in their own terms. You can ask them to explain a block or a deduction.',
+       hi:'प्लेटफ़ॉर्म को अपनी शर्तों में किए गए वादे निभाने होते हैं। आप खाता बंद होने या पैसे कटने का कारण पूछ सकते हैं।',
+       ta:'தளங்கள் தங்கள் விதிமுறைகளில் அளித்த வாக்குறுதிகளைப் பின்பற்ற வேண்டும். கணக்கு முடக்கம் அல்லது தொகை பிடித்தத்துக்கான காரணத்தை நீங்கள் கேட்கலாம்.'},
+  steps:{en:['Screenshot the app screen, the rate you were promised and the deduction.','Raise a ticket in the app and keep the ticket number.','If unresolved, contact a gig workers’ union or free legal aid.'],
+         hi:['ऐप की स्क्रीन, वादा किया गया रेट और कटौती का स्क्रीनशॉट लें।','ऐप में शिकायत दर्ज करें और टिकट नंबर संभालकर रखें।','हल न हो तो गिग वर्कर यूनियन या निःशुल्क कानूनी सहायता से संपर्क करें।'],
+         ta:['செயலித் திரை, உறுதியளித்த கட்டணம், பிடித்தம் ஆகியவற்றின் ஸ்கிரீன்ஷாட் எடுக்கவும்.','செயலியில் புகார் பதிவு செய்து டிக்கெட் எண்ணை வைத்திருக்கவும்.','தீரவில்லை என்றால் கிக் தொழிலாளர் சங்கம் அல்லது இலவச சட்ட உதவியை அணுகவும்.']}},
+ {id:'rti', title:{en:'Ask the government for records (RTI)', hi:'सरकार से रिकॉर्ड माँगें (RTI)', ta:'அரசிடம் பதிவுகளைக் கேளுங்கள் (RTI)'},
+  sum:{en:'Under the Right to Information Act you can ask a public office for records on works and spending. A reply is due within 30 days.',
+       hi:'सूचना का अधिकार कानून के तहत आप सरकारी दफ़्तर से कामों और खर्च के रिकॉर्ड माँग सकते हैं। जवाब 30 दिन में मिलना चाहिए।',
+       ta:'தகவல் பெறும் உரிமைச் சட்டத்தின் கீழ், பணிகள் மற்றும் செலவு குறித்த பதிவுகளை அரசு அலுவலகத்திடம் கேட்கலாம். 30 நாட்களுக்குள் பதில் வர வேண்டும்.'},
+  steps:{en:['Write your question: which project, which office, which dates.','Give it to the office’s Public Information Officer with the prescribed fee.','If there is no reply in 30 days, file a first appeal.'],
+         hi:['सवाल लिखें: कौन सा काम, कौन सा दफ़्तर, कौन सी तारीख़ें।','निर्धारित शुल्क के साथ दफ़्तर के जन सूचना अधिकारी को दें।','30 दिन में जवाब न मिले तो प्रथम अपील करें।'],
+         ta:['கேள்வியை எழுதவும்: எந்தத் திட்டம், எந்த அலுவலகம், எந்தத் தேதிகள்.','நிர்ணயிக்கப்பட்ட கட்டணத்துடன் அலுவலகத்தின் பொது தகவல் அலுவலரிடம் அளிக்கவும்.','30 நாட்களில் பதில் இல்லையெனில் முதல் மேல்முறையீடு செய்யவும்.']}}
+];
+
+/* ---------- content: public ledger (SAMPLE DATA: replace with your real feed) ---------- */
+const PROJECTS = [
+ {id:'p1', name:'Stormwater drain, Ward 112', place:'Market Road to canal', lat:13.083, lng:80.271, budget:4200000, spent:2900000, ms:[['Survey and design',1],['Trench dug',1],['Pipes laid',0],['Road restored',0]]},
+ {id:'p2', name:'Primary school toilet block', place:'Government Primary School', lat:13.067, lng:80.237, budget:1800000, spent:1800000, ms:[['Foundation',1],['Walls and roof',1],['Plumbing',0],['Handover and use',0]]},
+ {id:'p3', name:'Community borewell and tank', place:'North Colony', lat:13.121, lng:80.283, budget:950000, spent:300000, ms:[['Site approved',1],['Drilling',1],['Tank built',0],['Pipeline to homes',0]]},
+ {id:'p4', name:'Street lights, market lane', place:'Old Market Lane', lat:13.056, lng:80.262, budget:600000, spent:480000, ms:[['Poles installed',1],['Wiring',1],['Lamps fitted',1],['Switched on',0]]}
+];
+
+/* ---------- state ---------- */
+const S = {lang: store.get('ct_lang','en'), q:'', open:new Set(), here:null, proj:'', queue: store.get('ct_queue',[])};
+const saveQ = () => store.set('ct_queue', S.queue);
+function toast(m){ const t=$('#toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>t.style.display='none',3500); }
+
+/* ---------- rights ---------- */
+function viewRights(){
+  const L=S.lang, q=S.q.trim().toLowerCase();
+  const list = LAW.filter(t => !q || (t.title[L]+' '+t.sum[L]+' '+t.title.en).toLowerCase().includes(q));
+  $('#app').innerHTML = `
+   <h2>Your rights, in plain words</h2>
+   <p class="sub">Pick a language, then a situation. Everything here works without a signal.</p>
+   <div class="seg" role="group" aria-label="Language">${Object.entries(LANGS).map(([k,v])=>`<button data-lang="${k}" aria-pressed="${k===L}">${v}</button>`).join('')}</div>
+   <input type="search" id="q" placeholder="Search: wages, deposit, RTI…" aria-label="Search guidance" value="${esc(S.q)}">
+   <div style="height:12px"></div>
+   ${list.map(t=>`<details class="topic" data-id="${t.id}" ${S.open.has(t.id)?'open':''}><summary>${t.title[L]}</summary><div class="in">
+      <p>${t.sum[L]}</p><ol>${t.steps[L].map(s=>`<li>${s}</li>`).join('')}</ol>
+      ${'speechSynthesis' in window?`<button class="btn sm" data-say="${t.id}">Listen</button>`:''}
+      ${L!=='en'?`<details class="orig"><summary>Check the English original</summary><p>${t.sum.en}</p><ol>${t.steps.en.map(s=>`<li>${s}</li>`).join('')}</ol></details>`:''}
+   </div></details>`).join('') || '<p class="card">No guidance matches that search. Try a shorter word, like “wages”.</p>'}
+   <p class="note">General information, not legal advice. Hindi and Tamil text is a machine-assisted draft: have a legal-content partner verify it before real use.</p>`;
+}
+
+/* ---------- projects ---------- */
+const dist = (a,b) => { const r=x=>x*Math.PI/180, d=r(b.lat-a.lat), e=r(b.lng-a.lng); const h=Math.sin(d/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(e/2)**2; return 12742*Math.asin(Math.sqrt(h)); };
+function viewProjects(){
+  let list = PROJECTS.map(p=>({...p, km: S.here? dist(S.here,p):null}));
+  if(S.here) list.sort((a,b)=>a.km-b.km);
+  $('#app').innerHTML = `
+   <h2>Public projects near you</h2>
+   <p class="sub">Money paid against work delivered. Sample data for the demo.</p>
+   <button class="btn sm" id="near">${S.here?'Sorted by distance':'Sort by nearest'}</button>
+   <div style="height:12px"></div>
+   ${list.map(p=>{
+     const paid=Math.round(p.spent/p.budget*100), n=p.ms.filter(m=>m[1]).length, done=Math.round(n/p.ms.length*100);
+     const gap=paid-done, nobs=S.queue.filter(r=>r.proj===p.id).length;
+     return `<article class="card"><strong>${esc(p.name)}</strong>
+      <div class="sub" style="margin:0 0 8px">${esc(p.place)}${p.km!=null?` · ${p.km.toFixed(1)} km away`:''}</div>
+      <div class="row"><span>Paid: ${paid}% of ${inr(p.budget)}</span></div><div class="bar paid"><i style="width:${paid}%"></i></div>
+      <div class="row"><span>Delivered: ${n} of ${p.ms.length} milestones</span></div><div class="bar done"><i style="width:${done}%"></i></div>
+      ${gap>=25?`<div class="flag">Paid ${gap} points ahead of delivery. Worth a closer look.</div>`:''}
+      <ul class="ms">${p.ms.map(m=>`<li class="${m[1]?'d':'p'}"><span aria-hidden="true">${m[1]?'✔':'○'}</span>${esc(m[0])}<span class="sr" style="position:absolute;left:-9999px">${m[1]?' (done)':' (pending)'}</span></li>`).join('')}</ul>
+      <div class="row" style="align-items:center"><span class="tag ${nobs?'':'ok'}">${nobs} citizen report${nobs===1?'':'s'} on this device</span>
+      <button class="btn sm pri" data-rep="${p.id}">Report on this project</button></div></article>`;}).join('')}`;
+}
+
+/* ---------- report ---------- */
+function viewReport(){
+  const pending = S.queue.filter(r=>r.status==='queued').length;
+  $('#app').innerHTML = `
+   <h2>Save evidence, report safely</h2>
+   <p class="sub">Reports are saved on this phone first and sent when you are online.</p>
+   <div class="card">
+    <label for="rp">Which project?</label>
+    <select id="rp">${PROJECTS.map(p=>`<option value="${p.id}" ${p.id===S.proj?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+    <label for="rk">What did you see?</label>
+    <select id="rk"><option>Work is delayed</option><option>Poor quality work</option><option>Paid but not built</option><option>Suspected corruption</option></select>
+    <label for="rn">Details (optional)</label>
+    <textarea id="rn" rows="3" placeholder="What, where, and since when? Do not write your name."></textarea>
+    <label for="rf">Photo (optional)</label>
+    <input type="file" id="rf" accept="image/*" capture="environment">
+    <label class="chk"><input type="checkbox" id="rl"> Add my approximate location (rounded to about 1 km)</label>
+    <label class="chk"><input type="checkbox" id="ra" checked> Report anonymously. No name or account is attached.</label>
+    <div style="height:14px"></div>
+    <button class="btn pri" id="save">Save report on this phone</button>
+   </div>
+   <div class="row" style="align-items:center;margin:16px 0 8px"><h2 style="margin:0">Saved reports (${S.queue.length})</h2>
+    <button class="btn sm" id="sync" ${pending?'':'disabled'}>Send ${pending} when online</button></div>
+   ${S.queue.length?S.queue.slice().reverse().map(r=>{const p=PROJECTS.find(x=>x.id===r.proj);return `<div class="card">
+     ${r.photo?`<img class="th" alt="Evidence photo" src="${r.photo}">`:''}
+     <strong>${esc(r.kind)}</strong> <span class="tag ${r.status==='synced'?'ok':''}">${r.status==='synced'?'Sent':'Waiting to send'}</span>
+     <div class="sub" style="margin:2px 0">${esc(p?p.name:'')}${r.anon?' · anonymous':''}</div>
+     ${r.note?`<div>${esc(r.note)}</div>`:''}<div style="clear:both"></div></div>`;}).join(''):`<p class="card">Nothing saved yet. Choose a project above and save your first report.</p>`}
+   <p class="note">Demo build: “Send” marks reports as sent on this device only. Connect it to your server in <code>syncQueue()</code>.</p>`;
+}
+function shrink(file){ return new Promise(res=>{ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,640/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=im.width*k; c.height=im.height*k; c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',.55)); }; im.onerror=()=>res(null); im.src=r.result; }; r.onerror=()=>res(null); r.readAsDataURL(file); }); }
+function getLoc(){ return new Promise(res=>{ if(!navigator.geolocation) return res(null); navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(2), lng:+p.coords.longitude.toFixed(2)}),()=>res(null),{timeout:8000}); }); }
+async function saveReport(){
+  const b=$('#save'); b.disabled=true; b.textContent='Saving…';
+  const f=$('#rf').files[0], photo=f?await shrink(f):null, loc=$('#rl').checked?await getLoc():null;
+  if($('#rl').checked && !loc) toast('Location unavailable, so the report was saved without it.');
+  S.queue.push({id:Date.now(), proj:$('#rp').value, kind:$('#rk').value, note:$('#rn').value.trim().slice(0,500), photo, loc, anon:$('#ra').checked, status:'queued'});
+  saveQ(); S.proj=$('#rp').value; viewReport(); toast('Saved on this phone. It will wait until you are online.');
+}
+function syncQueue(){
+  if(!navigator.onLine) return toast('You are offline. Reports stay saved on this phone.');
+  /* TODO: POST each queued report (without device identifiers when anon) to your server, then mark it synced on success. */
+  S.queue.forEach(r=>{ if(r.status==='queued') r.status='synced'; });
+  saveQ(); route(); toast('Reports sent.');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e=>{
+  const t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.lang){ S.lang=t.dataset.lang; store.set('ct_lang',S.lang); viewRights(); }
+  else if(t.dataset.say){
+    const x=LAW.find(k=>k.id===t.dataset.say), L=S.lang; speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance([x.title[L],x.sum[L],...x.steps[L]].join('. ')); u.lang=VOICE[L];
+    if(!speechSynthesis.getVoices().some(v=>v.lang.replace('_','-').startsWith(L))) toast('This device may not have a '+LANGS[L]+' voice installed.');
+    speechSynthesis.speak(u);
+  }
+  else if(t.id==='near'){ if(!navigator.geolocation) return toast('Location is not available on this device.');
+    navigator.geolocation.getCurrentPosition(p=>{S.here={lat:p.coords.latitude,lng:p.coords.longitude}; viewProjects();},()=>toast('Could not get your location. Allow location access and try again.')); }
+  else if(t.dataset.rep){ S.proj=t.dataset.rep; location.hash='#report'; }
+  else if(t.id==='save') saveReport();
+  else if(t.id==='sync') syncQueue();
+});
+document.addEventListener('input', e=>{ if(e.target.id==='q'){ S.q=e.target.value; const p=e.target.selectionStart; viewRights(); const q=$('#q'); q.focus(); q.setSelectionRange(p,p); } });
+document.addEventListener('toggle', e=>{ const d=e.target; if(d.classList&&d.classList.contains('topic')) d.open?S.open.add(d.dataset.id):S.open.delete(d.dataset.id); }, true);
+
+function route(){
+  const v=(location.hash||'#rights').slice(1); const view=['rights','projects','report'].includes(v)?v:'rights';
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===view)||a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a').forEach(a=>{ if(a.dataset.v===view) a.setAttribute('aria-current','page'); });
+  ({rights:viewRights,projects:viewProjects,report:viewReport})[view]();
+  window.scrollTo(0,0);
+}
+function net(){ const n=$('#net'), on=navigator.onLine; n.className=on?'':'off'; n.textContent=on?'Online':'Offline: everything still works'; }
+addEventListener('hashchange',route); addEventListener('online',()=>{net(); if(S.queue.some(r=>r.status==='queued')) toast('You are back online. Open Report to send saved reports.');}); addEventListener('offline',net);
+net(); route();
+</script>
+</body>
+</html>
